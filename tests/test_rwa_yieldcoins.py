@@ -33,5 +33,25 @@ def test_rerun_econometrics():
         "table2_tbill_passthrough.csv",
         "table3_collateral_looping.csv",
         "table4_stress_resilience.csv",
+        "table5_cash_etf_crosschain.csv",
+        "table6_subsidy_elasticity.csv",
+        "table7_full_stack_issuance.csv",
+        "table8_looping_backtest.csv",
     ]:
         assert (ROOT / "data" / "tables" / fn).exists(), f"Missing {fn}"
+
+
+def test_subsidy_elasticity_and_looping_dominance():
+    t6 = pd.read_csv(ROOT / "data" / "tables" / "table6_subsidy_elasticity.csv")
+    usdg_v = t6[t6["model"] == "Kamino USDG Vault Growth (%)"].iloc[0]
+    usdg_s = t6[t6["model"] == "Solana USDG Net Supply Growth (%)"].iloc[0]
+    assert float(usdg_v["beta_reward"]) > 5.0 and float(usdg_v["p_val"]) < 1e-4
+    assert float(usdg_s["p_val"]) > 0.10
+
+    t8 = pd.read_csv(ROOT / "data" / "tables" / "table8_looping_backtest.csv")
+    onyc_3x = float(t8[t8["strategy"] == "Kamino Recursive Loop 3x (OnRe ONYC)"]["cagr_pct"].iloc[0])
+    prime_1x = float(t8[t8["strategy"] == "Unlevered Credit RWA 1x (Hastra PRIME)"]["cagr_pct"].iloc[0])
+    prime_2x = float(t8[t8["strategy"] == "Kamino Recursive Loop 2x (Hastra PRIME)"]["cagr_pct"].iloc[0])
+    assert onyc_3x > 18.0
+    assert prime_2x < prime_1x
+

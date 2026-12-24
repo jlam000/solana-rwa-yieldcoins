@@ -19,10 +19,10 @@
 \maketitle
 
 \begin{abstract}
-We analyze the cross-sectional yield structure, Treasury interest-rate pass-through, DeFi collateral looping, and crisis resilience of institutional Real-World Assets (RWAs) and yield-bearing stablecoins on Solana (\texttt{2023-11-18} to \texttt{2026-12-22}, $N = 1,131$ daily observations). Across tokenized U.S. Treasuries (\texttt{BlackRock BUIDL} \$249.56M, \texttt{Ondo USDY} \$7.44M Solana), institutional credit and reinsurance RWAs (\texttt{OnRe ONYC} \$259.49M, \texttt{Hastra/Figure PRIME} \$107.90M, \texttt{Huma} PayFi \$248.92M, \texttt{Maple syrupUSDC} \$38.21M Kamino collateral), and subsidized institutional stablecoins (\texttt{PYUSD} \$686.20M, \texttt{USDG} \$317.52M), we document four key empirical findings. First, Solana RWAs separate cleanly into three risk-return tiers: tokenized Treasuries deliver net cash yields slightly below 3-month U.S. T-Bills (\texttt{BUIDL} 3.51\% mean APY, -31.7 bps spread; \texttt{USDY} 3.61\%, -17.5 bps) with near-zero volatility (\texttt{std = 0.08\%} for USDY), whereas institutional credit/reinsurance RWAs pay substantial credit premia (\texttt{ONYC} 11.30\% mean, +747.0 bps; \texttt{PRIME} 6.49\%, +266.3 bps) at 7--65 times lower yield volatility than native DeFi lending (\texttt{Kamino USDC} 6.58\% mean, \texttt{std = 5.24\%}). By contrast, DeFi vault APYs on \texttt{PYUSD} (7.39\%) and \texttt{USDG} (8.39\%) rely heavily on temporary token reward subsidies (\texttt{+3.50\%} and \texttt{+2.49\%} rewards), exceeding unsubsidized \texttt{Jupiter PYUSD} (\texttt{3.66\%} base) by over 370 bps. Second, Newey-West HAC regressions show that Ondo \texttt{USDY} tracks U.S. 3-month T-Bills (\texttt{\textasciicircum{}IRX}) with $R^2 = 0.836$ ($t = +11.02$), whereas \texttt{ONYC} and \texttt{PRIME} price idiosyncratic credit underwriting spreads decoupled from Fed rate wiggles ($t = -1.21$ and $-0.02$). Third, RWA adoption on Solana is overwhelmingly driven by DeFi collateral looping: \textbf{56.9\% of \texttt{ONYC} (\$147.84M)} and \textbf{76.7\% of \texttt{PRIME} (\$74.45M)} sit pledged as collateral inside Kamino Lend, with lagged positive net carry (\texttt{ONYC APY - Kamino USDC APY}) predicting next-day collateral growth ($\beta = +0.1245$, $t = +1.94$, $p = 0.052$). Fourth, during 36 severe crypto crash days since June 2025 ($\mathrm{SOL} \le -5$\%, mean -7.82\%), RWA collateral trims only modestly (\texttt{ONYC} collateral -0.51\%, \texttt{PRIME} collateral -0.61\%), \texttt{PYUSD} and \texttt{USDG} maintain near-par secondary pricing (\texttt{\$1.00003} and \texttt{\$1.00022} on \$15.90M--\$17.07M Orca pools), and \texttt{Orca syrupUSDC-USDC} liquidity expands (+0.23\%).
+We analyze the cross-sectional yield structure, Treasury interest-rate pass-through, DeFi collateral looping, subsidy elasticity, and crisis resilience of institutional Real-World Assets (RWAs) and yield-bearing stablecoins on Solana (\texttt{2023-11-18} to \texttt{2026-12-22}, $N = 1,131$ daily observations, spanning \textbf{\$9.17 billion} across nine Solana dollar issuers). Across tokenized U.S. Treasuries (\texttt{BlackRock BUIDL} \$249.56M, \texttt{Ondo USDY} \$7.44M Solana alongside \$1,271.47M Ethereum, \texttt{Ethena USDtb} \$30.26M), institutional credit and reinsurance RWAs (\texttt{OnRe ONYC} \$259.49M, \texttt{Hastra/Figure PRIME} \$107.90M, \texttt{Huma} PayFi \$248.91M, \texttt{Maple syrupUSDC} \$38.21M Kamino collateral), and subsidized institutional stablecoins (\texttt{PYUSD} \$686.63M, \texttt{USDG} \$318.48M, \texttt{USDGO} \$1,212.93M), we document four core findings. First (\textbf{H1}), Solana RWAs separate cleanly into fee-dragged sovereign cash (\texttt{BUIDL} 3.51\% APY, -31.7 bps vs. \texttt{\textasciicircum{}IRX}; \texttt{USDY} 3.61\%, -17.5 bps; \texttt{SGOV} range \$100.05--\$100.75), pure-yield credit RWAs (\texttt{ONYC} 11.30\%, +747.0 bps; \texttt{PRIME} 6.49\%, +266.3 bps) at 7--65x lower APY volatility than \texttt{Kamino USDC} (\texttt{std = 5.24\%}), and reward-subsidized vaults (\texttt{Kamino PYUSD} 7.39\% with \texttt{+3.50\%} token rewards; \texttt{Kamino USDG} 8.39\% with \texttt{+2.49\%}). Formally testing \textbf{mercenary liquidity elasticity}, a \texttt{+1\%} lagged token reward APY triggers a \textbf{+11.01\% daily TVL surge into \texttt{Kamino USDG} ($t = +5.27, p = 1.39 \times 10^{-7}$)} while generating \textbf{zero aggregate Solana \texttt{USDG} (\texttt{p = 0.440}) or \texttt{PYUSD} (\texttt{p = 0.173}) circulating supply growth}. Second (\textbf{H2}), \texttt{Ondo USDY} tracks 3-month T-Bills at $R^2 = 0.836$ ($t = +11.02$) and maintains exact oracle yield parity across Solana and Ethereum despite near-zero cross-chain TVL flow correlation (\texttt{r = 0.004, p = 0.289}), while \texttt{ONYC} and \texttt{PRIME} decouple from Treasury noise. Third (\textbf{H3}), \textbf{56.9\% of \texttt{ONYC} (\$147.84M)}, \textbf{76.7\% of \texttt{PRIME} (\$74.45M)}, and \textbf{10.6\% of \texttt{Huma} (\texttt{PST} \$26.33M)} sit pledged as Kamino collateral, with a recursive backtest ($N = 264$ days, charging Kamino supply +150 bps borrow spread + 50 bps fees) proving that \texttt{2x} looping \emph{reduces} \texttt{Hastra PRIME} carry (\texttt{+5.96\%} vs. \texttt{+6.70\%} unlevered) whereas \texttt{OnRe ONYC} accelerates from \textbf{\texttt{+11.96\%} (\texttt{1x}) to \texttt{+16.66\%} (\texttt{2x}) and \texttt{+21.56\%} CAGR (\texttt{3x}, MaxDD \texttt{-0.13\%})}. Fourth (\textbf{H4}), across 36 crash days ($\mathrm{SOL} \le -5$\%), RWA collateral trims only \texttt{-0.51\%}--\texttt{-0.61\%} and secondary Orca pools clear stably near par or accrued NAV.
 \end{abstract}
 
-\noindent\textbf{JEL Classification:} G12, G13, G14 \quad \textbf{arXiv Suggested Archive:} \texttt{q-fin.GN, q-fin.EC} \\
+\noindent\textbf{JEL Classification:} G12, G13, G14 \quad \textbf{arXiv Suggested Archive:} \texttt{q-fin.GN, q-fin.G2} \\
 \noindent\textbf{Keywords:} Tokenized Real-World Assets (RWA), Solana, BlackRock BUIDL, Ondo USDY, OnRe ONYC, Hastra PRIME, Kamino Lend, Collateral Looping, Yieldcoins
 \vspace{0.5em}
 \hrule
@@ -89,7 +89,16 @@ Confirming Hypothesis H1, institutional Solana RWAs fall cleanly into three dist
 
 \emph{Figure 1.} Panel A displays daily Solana TVL trajectories across major RWA issuers (\texttt{OnRe ONYC}, \texttt{BlackRock BUIDL}, \texttt{Huma}, \texttt{Hastra PRIME}) alongside Kamino pledged collateral balances. Panel B decomposes annualized APY into organic base yield versus exogenous token reward subsidies relative to 3M T-Bills.
 
-\subsection{Sovereign T-Bill Pass-Through vs. Underwriting Decoupling (H2)}
+\subsection{2.1.1 Mercenary Token Subsidies vs. Complete 9-Issuer Solana Dollar Stack}
+
+Extending the taxonomy across all \textbf{nine Solana dollar/yieldcoin issuers (\texttt{\$9.17B} circulating supply as of December 22, 2026)} alongside institutional credit vaults (\texttt{Huma PayFi} \texttt{\$248.91M} growing \texttt{+48.5\%} over 180 days with \texttt{10.58\%} pledged as \texttt{PST} Kamino collateral, \texttt{Maple syrupUSDC} \texttt{\$38.21M}, and \texttt{Ethena USDtb} \texttt{\$30.26M}, \texttt{data/tables/table7\_full\_stack\_issuance.csv}) isolates structural dollar adoption from temporary incentive farming (\texttt{table6\_subsidy\_elasticity.csv}):
+
+\begin{itemize}
+\item \textbf{180-Day Issuance Rotation (\texttt{\$9.17B} Stack):} While incumbent \texttt{USDC} (\texttt{\$6,028.9M}, \texttt{65.7\%} share) dipped \texttt{-14.7\%} and \texttt{USD1} (\texttt{\$484.5M}), \texttt{USDG} (\texttt{\$318.5M}), and \texttt{USDe} (\texttt{\$268.8M}) contracted \texttt{-51.1\%} to \texttt{-54.2\%}, \texttt{USDGO} expanded \texttt{+60.1\%} to \textbf{\texttt{\$1,212.9M} (\texttt{13.2\%} share)} and \texttt{PYUSD} (\texttt{\$686.6M}, \texttt{7.5\%}) held flat (\texttt{+1.1\%}).
+\item \textbf{Vault Chasing Without Aggregate Dollar Creation (\texttt{N = 67} days):} Regressing winsorized daily vault growth and aggregate circulating supply growth on lagged token reward APYs (\texttt{HAC-7}) proves that \texttt{+1\%} extra \texttt{USDG} token emissions drives a massive \textbf{+11.01\% daily inflow into \texttt{Kamino USDG} ($t = +5.27, p = 1.39 \times 10^{-7}, R^2 = 0.265$)}, yet has \textbf{statistically zero impact on Solana net \texttt{USDG} supply (\texttt{-2.52\%}, $t = -0.77, p = 0.440$)} or net \texttt{PYUSD} supply (\texttt{-0.37\%}, $t = -1.36, p = 0.173$). Incentives merely rotate existing on-chain stablecoins across vaults rather than attracting net fresh fiat mints.
+\end{itemize}
+
+\subsection{Sovereign T-Bill Pass-Through, \texttt{SGOV} / Cross-Chain Parity \& Credit Decoupling (H2)}
 
 Table 2 tests macro rate integration via Newey-West HAC (14-day lag) regressions of annualized APYs on U.S. 3-month Treasury yields (\texttt{tbill\_3m\_pct}), trailing 30-day SOL returns (\texttt{sol\_ret\_30d}), and daily SOL intraday range volatility (\texttt{sol\_range\_pct}).
 
@@ -113,7 +122,7 @@ Yield Series & Observations ($N$) & 3M T-Bill Beta ($t$-stat) & 30-Day SOL Retur
 
 \emph{Source:} \texttt{data/tables/table2\_tbill\_passthrough.csv}.
 
-Ondo \texttt{USDY} confirms sovereign tracking cleanly: its daily oracle accrual rate explains \textbf{83.6\% of variation} directly from T-Bill level shifts ($t = +11.02$, $p = 3.10 \times 10^{-28}$). Conversely, \texttt{ONYC} and \texttt{PRIME} show zero sensitivity to short-term Treasury fluctuations ($t = -1.21$ and $t = -0.02$), pricing off-chain underwriting yields cleanly rather than macro fed-funds wiggles. Notably, \texttt{Kamino USDC} over-reacts to macro policy cycles (\texttt{+2.5989}, $t = +4.66$) because crypto bull-market borrowing surges coincided with higher 2024--2025 rates (Figure 2).
+Ondo \texttt{USDY} confirms sovereign tracking cleanly: its daily oracle accrual rate explains \textbf{83.6\% of variation} directly from T-Bill level shifts ($t = +11.02$, $p = 3.10 \times 10^{-28}$), while TradFi Treasury ETF benchmarks remain rock-steady (\texttt{SGOV} mean \$100.52, \texttt{std = /\$0.12}, range \$100.05--\$100.75; \texttt{SHV} mean \$110.27). Cross-chain comparison across \texttt{N = 328} overlapping days (\texttt{data/tables/table5\_cash\_etf\_crosschain.csv}) shows \textbf{identical issuer oracle APYs (\texttt{0.000} gap)} between \texttt{Solana USDY} (\texttt{\$7.44M}) and \texttt{Ethereum USDY} (\texttt{\$1,271.47M}), yet near-zero daily TVL log-flow correlation (\texttt{r = 0.0038}, HAC $\beta = +0.002, p = 0.289$)---confirming segmented chain clienteles rather than active bridge arbitrage. Conversely, \texttt{ONYC} and \texttt{PRIME} show zero sensitivity to short-term Treasury fluctuations ($t = -1.21$ and $t = -0.02$), pricing off-chain underwriting yields cleanly rather than macro fed-funds wiggles. Notably, \texttt{Kamino USDC} over-reacts to macro policy cycles (\texttt{+2.5989}, $t = +4.66$) because crypto bull-market borrowing surges coincided with higher 2024--2025 rates (Figure 2).
 
 \begin{figure}[htbp]
 \centering
@@ -192,9 +201,41 @@ Regime & Days ($N$) & Mean SOL Ret (\%) & ONYC Coll (\%) & BUIDL TVL (\%) & PYUS
 
 \emph{Figure 4.} Panel A compares mean winsorized daily changes across SOL crash, normal, and rally regimes. Panel B displays secondary Orca/Raydium pool liquidity, 24-hour swap turnover, and spot secondary pricing across par stablecoins and accumulating-NAV RWAs.
 
+\subsection{Recursive Kamino Looping Strategy Backtest (\texttt{N = 264} Days, 2026)}
+
+To evaluate risk-adjusted carry net of DeFi borrowing wedges (\texttt{Kamino USDC supply APY + 150 bps} borrow spread \texttt{+ 50 bps p.a.} rebalance fees and \texttt{-5 bps} liquidation-rebalance stress on \texttt{SOL <= -5\%} crash days), Table 5 and Figure 5 compare unlevered (\texttt{1x}) vs. recursive (\texttt{2x / 3x}) RWA positions over the \texttt{N = 264} overlapping days when all institutional credit RWAs traded simultaneously (\texttt{data/tables/table8\_looping\_backtest.csv}):
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Strategy (\texttt{2026}, $N = 264$ Overlapping Days) & Leverage & Net CAGR (\%) & Ann. Vol (\%) & Days Beating \texttt{\textasciicircum{}IRX} & MaxDD (\%) & \texttt{PSR(0)} \\
+\midrule
+\textbf{Tokenized Treasury (\texttt{Ondo USDY} / \texttt{BUIDL})} & \texttt{1x} & 3.68 / 3.57 & 0.005 / 0.038 & 0.0\% / 0.8\% & 0.00 / 0.00 & 0.000 \\
+\textbf{Unlevered Credit RWA (\texttt{Hastra PRIME})} & \texttt{1x} & 6.70 & 0.039 & 100.0\% & 0.00 & 1.000 \\
+\textbf{Kamino Recursive Loop (\texttt{Hastra PRIME})} & \texttt{2x} & \textbf{5.96} & 0.239 & 89.4\% & -0.08 & 1.000 \\
+\textbf{Unlevered Credit RWA (\texttt{OnRe ONYC})} & \texttt{1x} & 11.96 & 0.027 & 100.0\% & 0.00 & 1.000 \\
+\textbf{Kamino Recursive Loop (\texttt{OnRe ONYC})} & \texttt{2x} / \texttt{3x} & \textbf{16.66 / 21.56} & 0.233 / 0.461 & 95.5\% / 95.5\% & -0.05 / -0.13 & 1.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\emph{Note:} Unlevered oracle accrual APY series smooth daily mark-to-market price variance relative to secondary-market DEX pools. Crucially, the backtest isolates an immediate economic threshold: \textbf{looping lowers net return on mid-spread RWAs (\texttt{Hastra PRIME} falls from \texttt{6.70\%} at \texttt{1x} to \texttt{5.96\%} at \texttt{2x}, beating \texttt{\textasciicircum{}IRX} on \texttt{89.4\%} of days)} once realistic Kamino borrow wedges (\texttt{+150 bps}) are priced in, whereas high-spread reinsurance collateral \textbf{\texttt{OnRe ONYC} (\texttt{11.30\%} mean) scales linearly from \texttt{11.96\%} (\texttt{1x}) to \texttt{16.66\%} (\texttt{2x}, \texttt{+49.1} Excess Sharpe) and \texttt{21.56\%} CAGR (\texttt{3x}, \texttt{-0.13\%} MaxDD)}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig5_deepened_subsidy_loop_stack.png}
+\caption{Subsidy Elasticity and Recursive Kamino Looping Backtest}
+\end{figure}
+
+\emph{Figure 5.} Panel A contrasts the +11.01\% daily vault inflow response of \texttt{Kamino USDG} to lagged token subsidies against statistically zero net circulating supply creation on Solana (\texttt{PYUSD} and \texttt{USDG}). Panel B plots cumulative net carry across unlevered (\texttt{1x}) and recursive (\texttt{2x}/\texttt{3x}) Kamino strategies over 264 simultaneous days.
+
 \section{Conclusion}
 
-Institutional Real-World Assets on Solana have evolved beyond passive off-chain treasury wrappers into active DeFi money-market balance sheets totaling over \texttt{\$870 million} across \texttt{OnRe ONYC}, \texttt{BlackRock BUIDL}, \texttt{Huma PayFi}, \texttt{Hastra PRIME}, \texttt{Maple syrupUSDC}, and \texttt{Ondo USDY}. Whereas \texttt{USDY} passes through 3-month Treasury yields at $R^2 = 0.836$ with minimal volatility, \texttt{ONYC} and \texttt{PRIME} supply +266 to +747 bps of credit/reinsurance spread largely decoupled from Fed rate noise---enabling \textbf{57\% to 77\% of outstanding tokens to operate inside Kamino collateral loops} while exhibiting minimal distress during severe SOL market selloffs.
+Institutional Real-World Assets on Solana have evolved beyond passive off-chain treasury wrappers into active DeFi money-market balance sheets totaling over \texttt{\$870 million} across \texttt{OnRe ONYC}, \texttt{BlackRock BUIDL}, \texttt{Huma PayFi}, \texttt{Hastra PRIME}, \texttt{Maple syrupUSDC}, and \texttt{Ondo USDY}, embedded inside a \textbf{\texttt{\$9.17B} nine-issuer Solana dollar ecosystem}. Whereas \texttt{USDY} tracks 3-month T-Bills at $R^2 = 0.836$ with zero cross-chain flow sync (\texttt{r = 0.004}) and token subsidies (\texttt{+2.49\%--+3.50\%}) trigger mercenary Kamino vault inflows (\texttt{+11.01\%} per pct, $p = 1.39 \times 10^{-7}$) without creating net stablecoin supply, organic credit RWAs (\texttt{ONYC} \texttt{+747 bps}, \texttt{PRIME} \texttt{+266 bps}) power \textbf{57\%--77\% Kamino looping utilization}---scaling \texttt{ONYC} carry up to \texttt{21.56\%} CAGR at \texttt{3x} while resisting severe SOL crash drawdowns (\texttt{-0.51\%}).
 
 \begin{thebibliography}{99}
 

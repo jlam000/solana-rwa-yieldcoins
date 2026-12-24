@@ -22,6 +22,7 @@ def main() -> None:
         run_step("02_fetch_all_data.py")
     run_step("03_build_panel.py")
     run_step("04_econometrics.py")
+    run_step("07_deepen_journal_analysis.py")
     run_step("05_make_figures.py")
     run_step("06_export_paper.py")
     print("Pipeline complete.")
